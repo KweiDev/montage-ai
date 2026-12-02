@@ -37,6 +37,22 @@ try {
     if (-not (Test-Path -LiteralPath $built -PathType Container)) { throw 'Build output missing.' }
     if (Test-Path -LiteralPath $release) { throw "Release directory already exists: $release" }
     Move-Item -LiteralPath $built -Destination $release
+    $releaseRoot = [IO.Path]::GetFullPath($release).TrimEnd('\') + '\'
+    foreach ($cacheFile in @(Get-ChildItem -LiteralPath $release -Recurse -File -Filter '*.pyc')) {
+        $resolved = [IO.Path]::GetFullPath($cacheFile.FullName)
+        if (-not $resolved.StartsWith($releaseRoot, [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Cache file outside release directory: $resolved"
+        }
+        Remove-Item -LiteralPath $resolved
+    }
+    foreach ($cacheDir in @(Get-ChildItem -LiteralPath $release -Recurse -Directory -Filter '__pycache__' |
+        Sort-Object { $_.FullName.Length } -Descending)) {
+        $resolved = [IO.Path]::GetFullPath($cacheDir.FullName)
+        if (-not $resolved.StartsWith($releaseRoot, [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Cache directory outside release directory: $resolved"
+        }
+        Remove-Item -LiteralPath $resolved
+    }
     Copy-Item -LiteralPath (Join-Path $workspace 'LICENSE') -Destination (Join-Path $release 'LICENSE')
     Copy-Item -LiteralPath (Join-Path $workspace 'README.md') -Destination (Join-Path $release 'README.md')
     Copy-Item -LiteralPath (Join-Path $workspace 'docs\THIRD_PARTY.md') -Destination (Join-Path $release 'THIRD_PARTY.md')
