@@ -14,6 +14,8 @@ try {
     $env:PYTHONPATH = $workspace
     & $python -c 'import PyInstaller' 2>$null
     if ($LASTEXITCODE -ne 0) { throw 'Install packaging/requirements-build.txt into the build environment.' }
+    & $python (Join-Path $project 'branding\build_icons.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Montage icon build failed.' }
     $windowFlag = if ($Console) { '--console' } else { '--windowed' }
     & $python -m PyInstaller --noconfirm --onedir $windowFlag --name MontageLauncher `
       --icon "$project\packaging\montage.ico" `
