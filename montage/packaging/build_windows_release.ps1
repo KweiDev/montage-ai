@@ -18,7 +18,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Montage icon build failed.' }
     $windowFlag = if ($Console) { '--console' } else { '--windowed' }
     & $python -m PyInstaller --noconfirm --onedir $windowFlag --name MontageLauncher `
-      --icon "$project\packaging\montage.ico" `
+      --icon "$project\packaging\montage-transparent.ico" `
       --paths $workspace `
       --distpath (Join-Path $project 'packaging\dist') `
       --workpath (Join-Path $project 'packaging\build') `
@@ -26,6 +26,7 @@ try {
       --add-data "$project\alembic.ini;montage" `
       --add-data "$project\apps\web;montage\apps\web" `
       --add-data "$project\packaging\montage.ico;montage\packaging" `
+      --add-data "$project\packaging\montage-transparent.ico;montage\packaging" `
       --add-data "$project\packages\persistence\migrations;montage\packages\persistence\migrations" `
       --add-data "$project\packages\domain\template_assets;montage\packages\domain\template_assets" `
       --add-data "$project\packages\ai_gateway\assets;montage\packages\ai_gateway\assets" `

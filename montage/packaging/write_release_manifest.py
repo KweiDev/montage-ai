@@ -17,6 +17,7 @@ def write(root: Path, version: str):
         "_internal/montage/apps/web/assets/icon-512.png",
         "_internal/montage/apps/web/site.webmanifest",
         "_internal/montage/packaging/montage.ico",
+        "_internal/montage/packaging/montage-transparent.ico",
         "_internal/montage/packages/persistence/migrations/env.py",
         "_internal/montage/packages/domain/template_assets/skirt_1.png",
     )

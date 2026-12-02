@@ -43,7 +43,7 @@ function Install-TestCopy {
 }
 
 function Test-InstalledShortcuts {
-    $expectedIcon = Join-Path $InstallDir '_internal\montage\packaging\montage.ico'
+    $expectedIcon = Join-Path $InstallDir '_internal\montage\packaging\montage-transparent.ico'
     if (-not (Test-Path -LiteralPath $expectedIcon -PathType Leaf)) {
         throw 'The installed Montage icon is missing.'
     }

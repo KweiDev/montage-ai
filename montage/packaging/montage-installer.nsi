@@ -5,8 +5,8 @@
 !ifndef RELEASE_ROOT
   !error "RELEASE_ROOT is required"
 !endif
-!define MUI_ICON "${RELEASE_ROOT}\_internal\montage\packaging\montage.ico"
-!define MUI_UNICON "${RELEASE_ROOT}\_internal\montage\packaging\montage.ico"
+!define MUI_ICON "${RELEASE_ROOT}\_internal\montage\packaging\montage-transparent.ico"
+!define MUI_UNICON "${RELEASE_ROOT}\_internal\montage\packaging\montage-transparent.ico"
 Unicode true
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\Montage"
@@ -197,11 +197,11 @@ Section "Install"
   CreateDirectory "$SMPROGRAMS\Montage"
   Delete "$SMPROGRAMS\Montage\Montage.lnk"
   Delete "$DESKTOP\Montage.lnk"
-  CreateShortcut "$SMPROGRAMS\Montage\Montage.lnk" "$INSTDIR\MontageLauncher.exe" "" "$INSTDIR\_internal\montage\packaging\montage.ico" 0
-  CreateShortcut "$DESKTOP\Montage.lnk" "$INSTDIR\MontageLauncher.exe" "" "$INSTDIR\_internal\montage\packaging\montage.ico" 0
+  CreateShortcut "$SMPROGRAMS\Montage\Montage.lnk" "$INSTDIR\MontageLauncher.exe" "" "$INSTDIR\_internal\montage\packaging\montage-transparent.ico" 0
+  CreateShortcut "$DESKTOP\Montage.lnk" "$INSTDIR\MontageLauncher.exe" "" "$INSTDIR\_internal\montage\packaging\montage-transparent.ico" 0
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Montage" "DisplayName" "Montage"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Montage" "DisplayVersion" "${APP_VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Montage" "DisplayIcon" "$INSTDIR\_internal\montage\packaging\montage.ico"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Montage" "DisplayIcon" "$INSTDIR\_internal\montage\packaging\montage-transparent.ico"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Montage" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Montage" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
