@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f5f4"><title>Montage｜AI 设计实验室</title><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/app-icon-192.png"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/stage2.css"><link rel="stylesheet" href="/home.css"></head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar"><div class="brand"><img class="brand-icon" src="/app-icon-192.png" alt="Montage 图标"><div><strong>Montage</strong><small>AI 设计实验室</small></div></div><nav aria-label="主导航"><button data-page="home" class="active">首页</button><button data-page="inbox">灵感收件箱</button><button data-page="library">素材库</button><button data-page="workbench">款式工作台</button><button data-page="settings">模型设置</button><button data-page="backup">备份与恢复</button></nav><p class="sidebar-note">素材和任务保存在本机。<br>只有确认生成或微调后才调用图像 API。</p></aside>
+  <main class="main"><div class="topline"><span>本地工作台</span><span id="status" role="status">正在连接…</span></div><div id="content"></div></main>
+</div>
+<input id="upload" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<script type="module" src="/stage2.js"></script>
+</body></html>

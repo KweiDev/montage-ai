@@ -1,0 +1,6 @@
+alembic==1.16.5
+SQLAlchemy>=1.4,<3
+greenlet==3.1.1; python_version < "3.10"
+jsonschema==4.25.1
+openapi-spec-validator==0.7.2
+pytest>=7,<9

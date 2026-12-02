@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "montage",
+  "version": "0.5.8",
+  "license": "MIT",
+  "scripts": {
+    "test:types": "tsc --noEmit --strict packages/contracts/types.ts",
+    "test:web-syntax": "tsc --allowJs --noEmit --skipLibCheck apps/web/stage2.js apps/web/stage4_generation.js",
+    "test:web": "npm run test:web-syntax && node --test tests/web/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "playwright-core": "1.65.1"
+  }
+}

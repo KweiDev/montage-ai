@@ -1,0 +1,11 @@
+{
+  "apps/web": ["packages/contracts"],
+  "apps/api": ["packages/contracts", "packages/application"],
+  "apps/launcher": ["apps/api", "packages/persistence"],
+  "packages/contracts": [],
+  "packages/domain": [],
+  "packages/application": ["packages/domain", "packages/contracts"],
+  "packages/persistence": ["packages/domain", "packages/application"],
+  "packages/image_pipeline": ["packages/domain", "packages/application"],
+  "packages/ai_gateway": ["packages/contracts", "packages/application"]
+}

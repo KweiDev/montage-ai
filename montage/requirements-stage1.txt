@@ -1,0 +1,10 @@
+-r requirements-contracts.txt
+fastapi==0.128.8
+uvicorn==0.39.0
+httpx==0.28.1
+python-multipart>=0.0.20,<1
+Pillow>=9,<12
+resvg_py==0.2.3
+keyring>=23,<26
+tzdata==2026.6
+pywin32>=306,<400; platform_system == "Windows"

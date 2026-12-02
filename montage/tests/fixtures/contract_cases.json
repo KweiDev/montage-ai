@@ -1,0 +1,9 @@
+{
+  "region_garment": {"rect":{"x":0.1,"y":0.1,"w":0.8,"h":0.8},"category":"garment","label":"整件外套"},
+  "region_other": {"rect":{"x":0.25,"y":0.3,"w":0.2,"h":0.1},"category":"other","label":"连体装饰"},
+  "other_style_task": {"name":"新款试验","category":"other","gender":"girl","age_band":"small","launch_season":"summer","view_mode":"front","base_asset_id":"ee3e6d85-9d26-4a5c-ac11-96d4ae0a1000","garment_instruction":"以所选成衣为起点，改成连体衣"},
+  "left_cuff": {"region_id":"0ea0a83e-b159-42a1-9993-d79cdf23e100","target_view":"front","rect":{"x":0.10,"y":0.52,"w":0.13,"h":0.10},"mode":"detail","scope":"region","instruction":"保留原花纹"},
+  "right_cuff": {"region_id":"0ea0a83e-b159-42a1-9993-d79cdf23e100","target_view":"front","rect":{"x":0.77,"y":0.52,"w":0.13,"h":0.10},"mode":"detail","scope":"region","instruction":"保留原花纹"},
+  "whole_fabric": {"region_id":"496ab932-f3b6-4352-8dcc-9af2e35ef001","target_view":"front","rect":{"x":0.39,"y":0.35,"w":0.20,"h":0.18},"mode":"fabric","scope":"whole","instruction":"面料用于可见布面"},
+  "refine_A": {"label":"A","rect":{"x":0.25,"y":0.1,"w":0.2,"h":0.2},"instruction":"领口收窄；背面可见部分同步调整"}
+}

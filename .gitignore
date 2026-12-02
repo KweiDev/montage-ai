@@ -1,0 +1,44 @@
+# Local Python and Node environments
+.venv/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.pytest-*/
+**/*.py[cod]
+montage/node_modules/
+montage/.deps/
+montage/.tooling/
+work/
+
+# Local application data, browser profiles, credentials and backups
+.local-data/
+**/.stage*/
+**/.tmp*/
+**/BrowserProfiles/
+**/crawler_profiles/
+**/credentials/
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.db
+**/*.db-*
+**/*.dpapi
+**/*.montage-backup
+**/montage-active-root.json
+
+# Local build outputs. An installer may be attached to a future GitHub Release after validation.
+montage/packaging/build/
+montage/packaging/dist/
+montage/packaging/*.spec
+montage/packaging/.nsis/
+montage/packaging/.build_deps/
+montage/packaging/*.exe
+montage/packaging/build-*.txt
+montage/packaging/smoke-*.txt
+release-assets/*.exe
+
+# Editor and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log

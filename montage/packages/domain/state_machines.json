@@ -1,0 +1,33 @@
+{
+  "job": {
+    "initial": "queued",
+    "transitions": {
+      "queued": ["running", "cancelled"],
+      "running": ["waiting_user", "paused", "succeeded", "partial", "failed", "cancelled", "outcome_unknown"],
+      "waiting_user": ["running", "cancelled", "failed"],
+      "paused": ["running", "cancelled", "failed"],
+      "partial": [],
+      "succeeded": [],
+      "failed": [],
+      "cancelled": [],
+      "outcome_unknown": ["succeeded", "failed"]
+    },
+    "rules": [
+      "Never automatically retry a provider request after outcome_unknown.",
+      "Only a verified image response may create a design_version."
+    ]
+  },
+  "design_task": {
+    "initial": "draft",
+    "transitions": {
+      "draft": ["ready", "archived"],
+      "ready": ["draft", "archived"],
+      "archived": ["draft"]
+    },
+    "rules": [
+      "ready requires a nonblank name, category, gender, age band, season and base asset",
+      "generation requires ready, an immutable preview hash and matching task revision",
+      "category=other requires a chosen base template or whole garment plus garment instruction describing the garment; an asset annotated as other remains a detail and cannot be the base"
+    ]
+  }
+}
